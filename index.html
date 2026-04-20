@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трансформация и анимация</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="http://d3js.org/d3.v7.min.js"></script>
+    <script src="JavaScript/main.js"></script>
+    <script src="JavaScript/image.js"></script>
+    <script src="JavaScript/path.js"></script>
+</head>
+<body>
+    <form id="setting">
+        
+        <div style="display: flex; flex-direction: row;">
+
+            <p id="coordsBlock" style="padding: 10px;"><strong>Координаты Рисунка</strong>
+                <br>
+                <label for="cx">x: </label>
+                <input type="number" id="cx" value="300" max="600" min="0"><br>
+                <label for="cy">y: </label>
+                <input type="number" id="cy" value="300" max="600" min="0">
+            </p>
+
+            <p id="pathBlock" style="padding: 10px; display: none;"><strong>Пути перемещения</strong>
+                <br>
+                <select id="pathType">
+                    <option value="0">Буквой «Г»</option>
+                    <option value="1">По кругу</option>
+                </select>
+            </p>
+
+            <p id="endCoords" style="padding: 10px; display: none;"><strong>Конечные координаты</strong>
+                <br>
+                <label for="cx_finish">x: </label>
+                <input type="number" id="cx_finish" value="400" max="600" min="0"><br>
+                <label for="cy_finish">y: </label>
+                <input type="number" id="cy_finish" value="400" max="600" min="0">
+            </p>
+
+            <p style="padding: 10px;"><strong>Масштаб</strong>
+                <br>
+                <label for="Xscale">по x</label>
+                <input type="number" id="Xscale" value="2" max="5" min="0.1"><br>
+                <label for="Yscale">по у</label>
+                <input type="number" id="Yscale" value="2" max="5" min="0.1">
+            </p>
+
+            <p id="endScale" style="padding: 10px; display: none;"><strong>Конечный масштаб</strong>
+                <br>
+                <label for="scaleX_finish">по x</label>
+                <input type="number" id="scaleX_finish" value="3" max="5" min="0.1"><br>
+                <label for="scaleY_finish">по у</label>
+                <input type="number" id="scaleY_finish" value="3" max="5" min="0.1">
+            </p>
+
+            <p style="padding: 10px;"><strong>Поворот</strong>
+                <br>
+                <label for="rotate">угол</label>
+                <input type="number" id="rotate" value="180" max="360" min="0"><br>
+            </p>
+
+            <p id="endRotateBlock" style="padding: 10px; display: none;"><strong>Конечный поворот</strong>
+                <br>
+                <label for="rotate_finish">угол</label>
+                <input type="number" id="rotate_finish" value="360" max="360" min="0"><br>
+            </p>
+        </div>
+
+        <div style="display: inline-block;">
+            <p style="padding: 10px;">
+                <label>
+                    <input id="enableAnimation" type="checkbox">
+                    <strong>Включить анимацию?</strong>
+                </label>
+            </p>
+
+            <p id="pathMoveBlock" style="padding: 10px; display: none;">
+                <label>
+                    <input id="enablePathMove" type="checkbox">
+                    <strong>Перемещение вдоль пути</strong>
+                </label>
+            </p>
+
+            <p id="easingBlock" style="padding: 10px; display: none;"><strong>Способ анимации</strong>
+                <br>
+                <select id="easingType">
+                    <option value="linear">linear</option>
+                    <option value="elastic">elastic</option>
+                    <option value="bounce">bounce</option>
+                </select>
+            </p>
+        </div>
+
+        <div style="display: flex">
+            <p style="padding: 0 10px;">
+                <input id="drawbutton" type="button" value="Нарисовать">
+            </p>
+            <p style="padding: 0 10px;">
+                <input id="clearButton" type="button" value="Отчистить">
+            </p>
+            <p id="animateBtnBlock" style="padding: 0 10px; display: none;">
+                <input id="animateButton" type="button" value="Анимировать">
+            </p>
+        </div>
+
+    </form>
+
+    <svg></svg>
+</body>
+</html>
